@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10120d">
+  <title>Badminton Arena — Sports Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#" aria-label="Badminton Arena home">
+        <div class="brand-mark"><span>Ｂ</span><i></i></div>
+        <div><strong>BADMINTON</strong><small>ARENA <b>●</b></small></div>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>◫</span> Dashboard</button>
+        <button class="nav-link" data-page="players"><span>♙</span> Players <em id="navPlayers">4</em></button>
+        <button class="nav-link" data-page="matches"><span>⌁</span> Matches</button>
+        <button class="nav-link" data-page="rankings"><span>↗</span> Rankings</button>
+        <button class="nav-link" data-page="statistics"><span>▥</span> Statistics</button>
+      </nav>
+      <div class="side-label side-label-bottom">SYSTEM</div>
+      <nav class="nav">
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="lan-indicator"><span class="pulse"></span><div><b>LOCAL NETWORK</b><small>Ready for LAN setup</small></div></div>
+        <div class="user-mini"><div class="avatar avatar-olive">UA</div><div><b>Umair Ali</b><small>Administrator</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><div class="brand-mark small"><span>Ｂ</span></div><b>BADMINTON ARENA</b></div>
+        <div class="crumb"><span>Workspace</span><i>/</i><b id="crumbCurrent">Dashboard</b></div>
+        <div class="top-actions"><div class="network-pill"><span class="pulse"></span> Local workspace</div><button class="icon-btn" title="Notifications">♧</button><div class="avatar avatar-olive top-avatar">UA</div></div>
+      </header>
+
+      <section class="page active-page" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> THURSDAY, DECEMBER 24, 2026</div><h1>Good evening, <span>Umair.</span></h1><p class="muted">Ready to get back on the court? Here's your arena overview.</p></div>
+          <button class="btn btn-primary" id="newMatchTop"><span>＋</span> New match</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card glass"><div class="stat-head"><span>Total players</span><span class="stat-icon">♙</span></div><div class="stat-value" id="totalPlayers">4</div><div class="stat-foot"><span class="positive">● Active roster</span><span>All players</span></div></article>
+          <article class="stat-card glass"><div class="stat-head"><span>Matches played</span><span class="stat-icon">⌁</span></div><div class="stat-value" id="totalMatches">12</div><div class="stat-foot"><span class="positive">+3 this week</span><span>Match history</span></div></article>
+          <article class="stat-card glass"><div class="stat-head"><span>Top rating</span><span class="stat-icon">♛</span></div><div class="stat-value">1,248</div><div class="stat-foot"><span class="positive">↑ 32 pts</span><span>Umair Ali</span></div></article>
+          <article class="stat-card glass"><div class="stat-head"><span>Avg. win rate</span><span class="stat-icon">％</span></div><div class="stat-value">56.8<span class="value-unit">%</span></div><div class="stat-foot"><span class="positive">+4.2%</span><span>Across roster</span></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel glass featured-match">
+            <div class="panel-heading"><div><div class="eyebrow">COURT IS OPEN</div><h2>Start a new match</h2></div><span class="live-tag">● READY</span></div>
+            <p class="muted small-copy">Choose two players and get the game going. Scores and stats update as you play.</p>
+            <div class="versus">
+              <div class="versus-player"><div class="avatar avatar-large avatar-olive">UA</div><b>Umair</b><small>Rating 1,248</small></div>
+              <div class="versus-mid"><span>VS</span><i></i></div>
+              <div class="versus-player"><div class="avatar avatar-large avatar-sage">BR</div><b>Brother</b><small>Rating 1,186</small></div>
+            </div>
+            <div class="match-config"><div><small>FORMAT</small><b>Best of 3</b></div><div><small>POINTS</small><b>21 per game</b></div><div><small>FIRST SERVE</small><b>Umair</b></div></div>
+            <button class="btn btn-primary btn-full" id="quickMatch">＋ Set up match</button>
+          </article>
+          <article class="panel glass leaderboard-panel">
+            <div class="panel-heading"><div><div class="eyebrow">THE COMPETITION</div><h2>Top players</h2></div><button class="text-btn" data-goto="rankings">View all ↗</button></div>
+            <div id="topPlayersList" class="top-list"></div>
+          </article>
+        </div>
+        <article class="panel glass recent-panel">
+          <div class="panel-heading"><div><div class="eyebrow">LATEST ACTIVITY</div><h2>Recent matches</h2></div><button class="text-btn" data-goto="matches">Match history ↗</button></div>
+          <div class="table-wrap"><table><thead><tr><th>MATCH</th><th>PLAYERS</th><th>SCORE</th><th>WINNER</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="recentMatches"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-players">
+        <div class="page-heading"><div><div class="eyebrow">YOUR ROSTER</div><h1>Players</h1><p class="muted">Manage your badminton player accounts.</p></div><button class="btn btn-primary" id="addPlayerBtn">＋ Add player</button></div>
+        <div class="toolbar glass"><div class="search-box"><span>⌕</span><input id="playerSearch" placeholder="Search players..."></div><span class="muted small-copy" id="playerCount">4 registered players</span></div>
+        <div class="player-grid" id="playerGrid"></div>
+      </section>
+
+      <section class="page" id="page-matches">
+        <div class="page-heading"><div><div class="eyebrow">COURT RECORDS</div><h1>Matches</h1><p class="muted">Review completed games and active scoreboards.</p></div><button class="btn btn-primary" id="newMatchBtn">＋ New match</button></div>
+        <article class="panel glass"><div class="panel-heading"><h2>Match history</h2><span class="muted small-copy">Most recent first</span></div><div class="table-wrap"><table><thead><tr><th>MATCH ID</th><th>PLAYERS</th><th>FORMAT</th><th>FINAL SCORE</th><th>WINNER</th><th>STATUS</th></tr></thead><tbody id="matchesTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-rankings">
+        <div class="page-heading"><div><div class="eyebrow">LEADERBOARD</div><h1>Rankings</h1><p class="muted">Every rally counts. Every win moves you up.</p></div><div class="season-pill">● ALL-TIME SEASON</div></div>
+        <article class="panel glass"><div class="panel-heading"><h2>Player leaderboard</h2><span class="muted small-copy">Sorted by ELO rating</span></div><div class="table-wrap"><table><thead><tr><th>RANK</th><th>PLAYER</th><th>LEVEL</th><th>RATING</th><th>MATCHES</th><th>W / L</th><th>WIN RATE</th></tr></thead><tbody id="rankingsTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-statistics">
+        <div class="page-heading"><div><div class="eyebrow">PERFORMANCE CENTRE</div><h1>Statistics</h1><p class="muted">A closer look at the players and their performance.</p></div></div>
+        <div class="stats-grid"><article class="stat-card glass"><div class="stat-head">Total rallies recorded</div><div class="stat-value">486</div><div class="stat-foot"><span class="positive">Across all matches</span></div></article><article class="stat-card glass"><div class="stat-head">Closest match</div><div class="stat-value">2<span class="value-unit">pts</span></div><div class="stat-foot"><span>Smallest final margin</span></div></article><article class="stat-card glass"><div class="stat-head">Most wins</div><div class="stat-value">8</div><div class="stat-foot"><span>Umair Ali</span></div></article><article class="stat-card glass"><div class="stat-head">Active streak</div><div class="stat-value">3<span class="value-unit">W</span></div><div class="stat-foot"><span>Umair Ali</span></div></article></div>
+        <div class="content-grid"><article class="panel glass"><div class="panel-heading"><h2>Rating overview</h2><span class="muted small-copy">Current ELO</span></div><div id="ratingBars" class="rating-bars"></div></article><article class="panel glass"><div class="panel-heading"><h2>Win probability</h2><span class="muted small-copy">Head-to-head estimate</span></div><div class="probability"><div><b>Umair</b><strong>58%</strong></div><div class="prob-bar"><i style="width:58%"></i></div><div><b>Brother</b><strong>42%</strong></div><p class="muted small-copy">Estimated from current ELO ratings. Not a guaranteed result.</p></div></article></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p class="muted">Configure your local arena workspace.</p></div></div>
+        <article class="panel glass settings-panel"><h2>Appearance</h2><div class="setting-row"><div><b>Liquid glass interface</b><small>Translucent panels and soft blur effects.</small></div><span class="toggle on"></span></div><div class="setting-row"><div><b>Olive green accent</b><small>Primary highlight and action colour.</small></div><span class="colour-dot"></span></div><h2 class="settings-sub">Local network</h2><div class="setting-row"><div><b>Server status</b><small>Connect the Flask server to enable shared LAN access.</small></div><span class="status-chip">UI PREVIEW</span></div><div class="setting-row"><div><b>Data storage</b><small>This frontend demo uses browser storage only.</small></div><span class="muted">Not connected</span></div></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose">×</button><div class="eyebrow">ARENA CONTROL</div><h2 id="modalTitle">New match</h2><div id="modalBody"></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
